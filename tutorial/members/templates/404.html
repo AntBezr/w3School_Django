@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Page not found | My Tennis Club</title>
+	<style>
+		:root {
+			--ink: #19251f;
+			--muted: #68756d;
+			--paper: #f5f3ec;
+			--lime: #d7f36b;
+			--green: #174b3c;
+			--line: rgba(25, 37, 31, 0.14);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			min-height: 100vh;
+			margin: 0;
+			color: var(--ink);
+			background: var(--paper);
+			font-family: Georgia, "Times New Roman", serif;
+		}
+
+		.page {
+			display: grid;
+			min-height: 100vh;
+			grid-template-rows: auto 1fr auto;
+			overflow: hidden;
+			position: relative;
+		}
+
+		.page::before,
+		.page::after {
+			content: "";
+			position: absolute;
+			z-index: 0;
+			border: 1px solid var(--line);
+			border-radius: 50%;
+			pointer-events: none;
+		}
+
+		.page::before {
+			width: min(45vw, 560px);
+			height: min(45vw, 560px);
+			top: 12%;
+			right: -12%;
+		}
+
+		.page::after {
+			width: min(28vw, 360px);
+			height: min(28vw, 360px);
+			bottom: -12%;
+			left: -8%;
+			border-color: rgba(23, 75, 60, 0.18);
+		}
+
+		header,
+		main,
+		footer {
+			position: relative;
+			z-index: 1;
+			width: min(1120px, calc(100% - 48px));
+			margin: 0 auto;
+		}
+
+		header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 28px 0;
+			border-bottom: 1px solid var(--line);
+			font-family: Arial, sans-serif;
+			font-size: 0.75rem;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.brand-mark {
+			display: inline-block;
+			width: 13px;
+			height: 13px;
+			border-radius: 50%;
+			background: var(--lime);
+			box-shadow: inset -3px -2px 0 var(--green);
+		}
+
+		.status {
+			color: var(--muted);
+		}
+
+		main {
+			display: grid;
+			align-content: center;
+			grid-template-columns: minmax(0, 1fr) minmax(250px, 0.7fr);
+			gap: 8vw;
+			padding: 80px 0;
+		}
+
+		.eyebrow {
+			margin: 0 0 20px;
+			color: var(--green);
+			font-family: Arial, sans-serif;
+			font-size: 0.75rem;
+			font-weight: 700;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+		}
+
+		h1 {
+			max-width: 680px;
+			margin: 0;
+			font-size: clamp(3.8rem, 9vw, 8.5rem);
+			font-weight: 400;
+			letter-spacing: -0.04em;
+			line-height: 0.86;
+		}
+
+		h1 span {
+			color: var(--green);
+			font-style: italic;
+		}
+
+		.message {
+			max-width: 430px;
+			margin: 34px 0 0;
+			color: var(--muted);
+			font-family: Arial, sans-serif;
+			font-size: 1rem;
+			line-height: 1.65;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 32px;
+		}
+
+		.button {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			padding: 15px 20px;
+			border: 1px solid var(--green);
+			color: var(--paper);
+			background: var(--green);
+			font-family: Arial, sans-serif;
+			font-size: 0.78rem;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-decoration: none;
+			text-transform: uppercase;
+			transition: transform 180ms ease, background 180ms ease;
+		}
+
+		.button:hover {
+			transform: translateY(-3px);
+			background: #216852;
+		}
+
+		.button::after {
+			content: "->";
+			font-size: 1rem;
+		}
+
+		.court {
+			display: grid;
+			place-items: center;
+			min-height: 300px;
+			border: 1px solid var(--line);
+			background: var(--lime);
+			transform: rotate(3deg);
+		}
+
+		.court-number {
+			color: var(--green);
+			font-size: clamp(7rem, 17vw, 13rem);
+			font-style: italic;
+			line-height: 1;
+			transform: rotate(-3deg);
+		}
+
+		footer {
+			display: flex;
+			justify-content: space-between;
+			padding: 20px 0 26px;
+			border-top: 1px solid var(--line);
+			color: var(--muted);
+			font-family: Arial, sans-serif;
+			font-size: 0.72rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		@media (max-width: 700px) {
+			header,
+			main,
+			footer {
+				width: min(100% - 32px, 520px);
+			}
+
+			header {
+				padding: 20px 0;
+			}
+
+			.status {
+				display: none;
+			}
+
+			main {
+				display: block;
+				padding: 64px 0 72px;
+			}
+
+			h1 {
+				font-size: clamp(4rem, 19vw, 7rem);
+			}
+
+			.court {
+				min-height: 190px;
+				margin: 58px 12px 16px;
+			}
+
+			footer {
+				gap: 12px;
+				line-height: 1.5;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="page">
+		<header>
+			<div class="brand"><span class="brand-mark"></span> My Tennis Club</div>
+			<div class="status">Match point / 404</div>
+		</header>
+
+		<main>
+			<section>
+				<p class="eyebrow">Out of bounds</p>
+				<h1>This page missed <span>the line.</span></h1>
+				<p class="message">The page you are looking for has gone wide, moved, or never made it onto the court.</p>
+				<div class="actions">
+					<a class="button" href="/">Back to the club</a>
+				</div>
+			</section>
+
+			<div class="court" aria-label="Error 404">
+				<div class="court-number">404</div>
+			</div>
+		</main>
+
+		<footer>
+			<span>Keep your eye on the ball</span>
+			<span>Est. on the baseline</span>
+		</footer>
+	</div>
+</body>
+</html>
